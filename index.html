@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>iPhone 16 Pro - 展示</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo"></div>
+        <ul class="nav-links">
+            <li><a href="#">商店</a></li>
+            <li><a href="#">Mac</a></li>
+            <li><a href="#">iPad</a></li>
+            <li><a href="#">iPhone</a></li>
+            <li><a href="#">Watch</a></li>
+            <li><a href="#">AirPods</a></li>
+        </ul>
+        <div class="nav-actions">
+            <a href="#" class="search-icon">🔍</a>
+            <a href="#" class="bag-icon">👜</a>
+        </div>
+    </nav>
+
+    <!-- 次级导航：粘性、锚点滚动高亮 -->
+    <nav class="subnav">
+        <a href="#overview" data-scroll class="active">总览</a>
+        <a href="#details" data-scroll>细节</a>
+        <a href="#display" data-scroll>显示</a>
+        <a href="#camera" data-scroll>相机</a>
+        <a href="#performance" data-scroll>性能</a>
+        <a href="#specs" data-scroll>规格</a>
+        <a href="#compare" data-scroll>对比</a>
+        <a href="#gallery" data-scroll>外观</a>
+        <a href="#accessories" data-scroll>配件</a>
+        <a href="#sustainability" data-scroll>环保</a>
+        <a href="#faq" data-scroll>常见问题</a>
+        <a href="#buy" data-scroll>购买</a>
+    </nav>
+
+    <section id="overview" class="hero">
+        <div class="hero-content">
+            <h1 class="fade-in">iPhone 16 Pro</h1>
+            <p class="fade-in delay-1">钛金属，强悍登场。</p>
+            <div class="cta-buttons fade-in delay-2">
+                <!-- 进入详情：平滑滚动到详情区块 -->
+                <a href="#details" class="btn primary" data-scroll>进一步了解</a>
+                <!-- 购买：平滑滚动到购买区块 -->
+                <a href="#buy" class="btn secondary" data-scroll>购买</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 详情区块：可交互手机配图与配色切换 -->
+    <section id="details" class="section details">
+        <div class="details-inner">
+            <!-- 手机配图（SVG），可动态切换机身颜色 -->
+            <figure class="phone-figure">
+                <!-- 简化的 iPhone 前视图矢量图：保留比例与细节 -->
+                <svg class="iphone-svg" viewBox="0 0 300 600" aria-labelledby="iphoneTitle" role="img">
+                    <title id="iphoneTitle">iPhone 配图（可切换颜色）</title>
+                    <defs>
+                        <radialGradient id="ios17Gradient" cx="50%" cy="40%" r="70%">
+                            <stop offset="0%" stop-color="#3b82f6"/>
+                            <stop offset="35%" stop-color="#8b5cf6"/>
+                            <stop offset="70%" stop-color="#ec4899"/>
+                            <stop offset="100%" stop-color="#0f172a"/>
+                        </radialGradient>
+                        <radialGradient id="ios16Gradient" cx="50%" cy="50%" r="70%">
+                            <stop offset="0%" stop-color="#00c6ff"/>
+                            <stop offset="40%" stop-color="#0072ff"/>
+                            <stop offset="75%" stop-color="#6a11cb"/>
+                            <stop offset="100%" stop-color="#1f2937"/>
+                        </radialGradient>
+                        <!-- 屏幕区域裁剪 -->
+                        <clipPath id="screenClip">
+                            <rect x="36" y="50" width="228" height="500" rx="35" ry="35" />
+                        </clipPath>
+                    <!-- 机身外框 -->
+                    <rect x="20" y="10" width="260" height="580" rx="55" ry="55" class="body-stroke"/>
+                    <!-- 机身填充（动态颜色） -->
+                    <rect x="28" y="18" width="244" height="564" rx="49" ry="49" class="body-fill"/>
+                    <rect x="36" y="50" width="228" height="500" rx="35" ry="35" class="screen" style="fill:url(#ios17Gradient)"/>
+                    <!-- 顶部灵动岛/传感器区域 -->
+                    <rect x="120" y="60" width="60" height="16" rx="8" class="island"/>
+                    <!-- 侧边键位暗示 -->
+                    <rect x="278" y="160" width="6" height="60" rx="3" class="side-key"/>
+                    <rect x="16" y="200" width="6" height="100" rx="3" class="side-key"/>
+                </svg>
+                <figcaption class="phone-caption">选择机身配色以查看效果</figcaption>
+            </figure>
+
+            <!-- 配色选择（点击切换 SVG 机身颜色） -->
+            <div class="color-picker" role="group" aria-label="机身配色选择">
+                <button class="swatch" data-color="#6f6b67" aria-label="原色钛金">原色钛金</button>
+                <button class="swatch" data-color="#0f0f10" aria-label="黑色钛金">黑色钛金</button>
+                <button class="swatch" data-color="#e5e5e7" aria-label="白色钛金">白色钛金</button>
+                <button class="swatch" data-color="#c79b6b" aria-label="沙漠钛金">沙漠钛金</button>
+            </div>
+
+            <!-- 配色预览：正反两面同步变化 -->
+            <div class="finish-preview">
+                <div class="mini-phone front-mini wallpaper-ios17" id="mini-front"></div>
+                <div class="mini-phone back-mini" id="mini-back">
+                    <div class="mini-camera-bump">
+                        <div class="mini-lens ml1"></div>
+                        <div class="mini-lens ml2"></div>
+                        <div class="mini-lens ml3"></div>
+                        <div class="mini-flash"></div>
+                        <div class="mini-lidar"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 亮点卡片 -->
+            <div class="feature-grid">
+                <article class="feature-card">
+                    <h3>A18 Pro 芯片</h3>
+                    <p>新一代神经引擎，图形与算力全面升级。</p>
+                </article>
+                <article class="feature-card">
+                    <h3>钛金属机身</h3>
+                    <p>更轻更强，耐用与质感兼具。</p>
+                </article>
+                <article class="feature-card">
+                    <h3>Pro 级影像</h3>
+                    <p>四像素传感器，夜拍与长焦表现更佳。</p>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- 显示区块：屏幕与亮度等参数 -->
+    <section id="display" class="section display">
+        <h2 class="section-title">显示</h2>
+        <div class="spec-grid">
+            <article class="spec-card">
+                <h3>ProMotion</h3>
+                <p>最高 120Hz 自适应刷新率，触控更跟手。</p>
+            </article>
+            <article class="spec-card">
+                <h3>峰值亮度</h3>
+                <p>户外峰值亮度最高可达 2,000 尼特。</p>
+            </article>
+            <article class="spec-card">
+                <h3>尺寸</h3>
+                <p>6.1" / 6.7"，陶瓷晶体面板，抗刮耐用。</p>
+            </article>
+        </div>
+    </section>
+
+    <!-- 相机区块：镜头与影像能力 -->
+    <section id="camera" class="section camera">
+        <h2 class="section-title">相机系统</h2>
+        <div class="spec-grid">
+            <article class="spec-card">
+                <h3>主摄</h3>
+                <p>48MP 四像素传感器，支持原生 ProRAW。</p>
+            </article>
+            <article class="spec-card">
+                <h3>长焦</h3>
+                <p>最高 5× 光学变焦，远近皆清晰。</p>
+            </article>
+            <article class="spec-card">
+                <h3>视频</h3>
+                <p>杜比视界 HDR、电影效果模式与动作模式。</p>
+            </article>
+        </div>
+    </section>
+
+    <!-- 性能区块：芯片、续航与连接 -->
+    <section id="performance" class="section performance">
+        <h2 class="section-title">性能与续航</h2>
+        <div class="spec-grid">
+            <article class="spec-card">
+                <h3>A18 Pro</h3>
+                <p>全新 GPU 与 NPU，图形与 AI 表现更强。</p>
+            </article>
+            <article class="spec-card">
+                <h3>续航</h3>
+                <p>全天电量，支持快速充电与无线充电。</p>
+            </article>
+            <article class="spec-card">
+                <h3>连接</h3>
+                <p>Wi‑Fi 7、5G、USB‑C，传输与网络更快。</p>
+            </article>
+        </div>
+    </section>
+
+    <!-- 技术规格：分组列表与简表 -->
+    <section id="specs" class="section specs">
+        <h2 class="section-title">技术规格</h2>
+        <div class="specs-table">
+            <div class="specs-row"><span class="k">芯片</span><span class="v">A18 Pro（新一代 GPU 与 NPU）</span></div>
+            <div class="specs-row"><span class="k">显示</span><span class="v">Super Retina XDR，ProMotion 最高 120Hz</span></div>
+            <div class="specs-row"><span class="k">亮度</span><span class="v">户外最高 2,000 尼特（典型）</span></div>
+            <div class="specs-row"><span class="k">相机</span><span class="v">主摄 48MP 四像素；长焦最高 5× 光学</span></div>
+            <div class="specs-row"><span class="k">视频</span><span class="v">杜比视界 HDR、电影效果、动作模式</span></div>
+            <div class="specs-row"><span class="k">连接</span><span class="v">5G、Wi‑Fi 7、USB‑C</span></div>
+            <div class="specs-row"><span class="k">材质</span><span class="v">钛金属边框、陶瓷晶体面板</span></div>
+        </div>
+        <p class="specs-note">注：部分数值因型号与环境而异。</p>
+    </section>
+
+    <!-- 机型对比 -->
+    <section id="compare" class="section compare">
+        <h2 class="section-title">机型对比</h2>
+        <div class="compare-grid">
+            <article class="compare-card">
+                <header class="card-header">iPhone 16</header>
+                <ul class="list-check">
+                    <li>高亮度 Super Retina XDR</li>
+                    <li>主摄 48MP</li>
+                    <li>USB‑C</li>
+                </ul>
+            </article>
+            <article class="compare-card">
+                <header class="card-header">iPhone 16 Pro</header>
+                <ul class="list-check">
+                    <li>ProMotion 最高 120Hz</li>
+                    <li>48MP 主摄 + 5× 长焦</li>
+                    <li>钛金属机身，A18 Pro</li>
+                </ul>
+            </article>
+            <article class="compare-card">
+                <header class="card-header">iPhone 16 Pro Max</header>
+                <ul class="list-check">
+                    <li>更大显示与更长续航</li>
+                    <li>Pro 级影像全套</li>
+                    <li>顶级连接与性能</li>
+                </ul>
+            </article>
+        </div>
+    </section>
+
+    <!-- 配件 -->
+    <section id="accessories" class="section accessories">
+        <h2 class="section-title">配件</h2>
+        <div class="spec-grid">
+            <article class="spec-card">
+                <h3>MagSafe</h3>
+                <p>磁吸充电与卡包，稳固便捷。</p>
+            </article>
+            <article class="spec-card">
+                <h3>USB‑C 线</h3>
+                <p>快速充电与数据传输。</p>
+            </article>
+            <article class="spec-card">
+                <h3>保护壳</h3>
+                <p>硅胶/皮革/透明，贴合机身。</p>
+            </article>
+        </div>
+    </section>
+
+    <!-- 环保 -->
+    <section id="sustainability" class="section sustainability">
+        <h2 class="section-title">环保责任</h2>
+        <div class="spec-grid">
+            <article class="spec-card">
+                <h3>材料</h3>
+                <p>多处采用再生材料，减少环境影响。</p>
+            </article>
+            <article class="spec-card">
+                <h3>包装</h3>
+                <p>无塑料包装设计，纤薄更环保。</p>
+            </article>
+            <article class="spec-card">
+                <h3>能效</h3>
+                <p>软硬件协同，提升整体能效比。</p>
+            </article>
+        </div>
+    </section>
+
+    <!-- 常见问题 -->
+    <section id="faq" class="section faq">
+        <h2 class="section-title">常见问题</h2>
+        <div class="faq-list">
+            <details>
+                <summary>是否支持快充与无线充电？</summary>
+                <p>支持，通过 USB‑C 快充与 MagSafe 无线充电。</p>
+            </details>
+            <details>
+                <summary>防水等级如何？</summary>
+                <p>具备良好防水防尘能力，建议避免长时间浸水。</p>
+            </details>
+            <details>
+                <summary>是否兼容旧配件？</summary>
+                <p>大多数 USB‑C 与 MagSafe 配件可正常使用。</p>
+            </details>
+        </div>
+    </section>
+
+    <!-- 图库区块：点击查看大图（模态） -->
+    <section id="gallery" class="section gallery">
+        <h2 class="section-title">外观一览</h2>
+        <div class="gallery-grid">
+            <!-- 真实图片源：Wikimedia Commons（矢量渲染） -->
+            <button class="thumb" aria-label="iPhone 14 Pro 深紫预览"
+                data-img="https://commons.wikimedia.org/wiki/Special:FilePath/IPhone_14_Pro_vector.svg"
+                data-filter="none">
+                <svg viewBox="0 0 120 240" class="thumb-svg">
+                    <defs>
+                        <radialGradient id="iosWallpaperGradientThumb1" cx="50%" cy="40%" r="70%">
+                            <stop offset="0%" stop-color="#3b82f6"/>
+                            <stop offset="35%" stop-color="#8b5cf6"/>
+                            <stop offset="70%" stop-color="#ec4899"/>
+                            <stop offset="100%" stop-color="#0f172a"/>
+                        </radialGradient>
+                    </defs>
+                    <rect x="8" y="4" width="104" height="232" rx="25" class="thumb-stroke"/>
+                    <rect x="12" y="8" width="96" height="224" rx="21" class="thumb-fill" style="fill:#6f6b67"/>
+                    <rect x="16" y="24" width="88" height="200" rx="16" class="thumb-screen" style="fill:url(#iosWallpaperGradientThumb1)"/>
+                </svg>
+            </button>
+            <button class="thumb" aria-label="iPhone 14 Pro 黑色预览"
+                data-img="https://commons.wikimedia.org/wiki/Special:FilePath/IPhone_14_Pro_vector.svg"
+                data-filter="black">
+                <svg viewBox="0 0 120 240" class="thumb-svg">
+                    <defs>
+                        <radialGradient id="iosWallpaperGradientThumb2" cx="50%" cy="40%" r="70%">
+                            <stop offset="0%" stop-color="#3b82f6"/>
+                            <stop offset="35%" stop-color="#8b5cf6"/>
+                            <stop offset="70%" stop-color="#ec4899"/>
+                            <stop offset="100%" stop-color="#0f172a"/>
+                        </radialGradient>
+                    </defs>
+                    <rect x="8" y="4" width="104" height="232" rx="25" class="thumb-stroke"/>
+                    <rect x="12" y="8" width="96" height="224" rx="21" class="thumb-fill" style="fill:#0f0f10"/>
+                    <rect x="16" y="24" width="88" height="200" rx="16" class="thumb-screen" style="fill:url(#iosWallpaperGradientThumb2)"/>
+                </svg>
+            </button>
+            <!-- 另一款机型 -->
+            <button class="thumb" aria-label="iPhone X 预览"
+                data-img="https://commons.wikimedia.org/wiki/Special:FilePath/IPhone_X_vector.svg"
+                data-filter="none">
+                <svg viewBox="0 0 120 240" class="thumb-svg">
+                    <defs>
+                        <radialGradient id="iosWallpaperGradientThumb3" cx="50%" cy="40%" r="70%">
+                            <stop offset="0%" stop-color="#3b82f6"/>
+                            <stop offset="35%" stop-color="#8b5cf6"/>
+                            <stop offset="70%" stop-color="#ec4899"/>
+                            <stop offset="100%" stop-color="#0f172a"/>
+                        </radialGradient>
+                    </defs>
+                    <rect x="8" y="4" width="104" height="232" rx="25" class="thumb-stroke"/>
+                    <rect x="12" y="8" width="96" height="224" rx="21" class="thumb-fill" style="fill:#6f6b67"/>
+                    <rect x="16" y="24" width="88" height="200" rx="16" class="thumb-screen" style="fill:url(#iosWallpaperGradientThumb3)"/>
+                </svg>
+            </button>
+            <button class="thumb" aria-label="iPhone 14 Pro 沙漠钛金预览"
+                data-img="https://commons.wikimedia.org/wiki/Special:FilePath/IPhone_14_Pro_vector.svg"
+                data-filter="desert">
+                <svg viewBox="0 0 120 240" class="thumb-svg">
+                    <defs>
+                        <radialGradient id="iosWallpaperGradientThumb4" cx="50%" cy="40%" r="70%">
+                            <stop offset="0%" stop-color="#3b82f6"/>
+                            <stop offset="35%" stop-color="#8b5cf6"/>
+                            <stop offset="70%" stop-color="#ec4899"/>
+                            <stop offset="100%" stop-color="#0f172a"/>
+                        </radialGradient>
+                    </defs>
+                    <rect x="8" y="4" width="104" height="232" rx="25" class="thumb-stroke"/>
+                    <rect x="12" y="8" width="96" height="224" rx="21" class="thumb-fill" style="fill:#c79b6b"/>
+                    <rect x="16" y="24" width="88" height="200" rx="16" class="thumb-screen" style="fill:url(#iosWallpaperGradientThumb4)"/>
+                </svg>
+            </button>
+        </div>
+    </section>
+
+    <!-- 360° 旋转查看 -->
+    <section id="view360" class="section view360">
+        <h2 class="section-title">360° 旋转查看</h2>
+        <div class="viewer-360">
+            <div class="phone3d wallpaper-ios17" id="phone3d">
+                <div class="face front">
+                    <div class="bezel"></div>
+                    <div class="screen-el"></div>
+                    <div class="island-el"></div>
+                    <div class="vignette"></div>
+                </div>
+                <div class="face back">
+                    <div class="camera-bump">
+                        <div class="lens l1"></div>
+                        <div class="lens l2"></div>
+                        <div class="lens l3"></div>
+                        <div class="flash"></div>
+                        <div class="lidar"></div>
+                    </div>
+                    <div class="logo-mark"></div>
+                </div>
+                <div class="face left"></div>
+                <div class="face right"></div>
+                <div class="face top"></div>
+                <div class="face bottom"></div>
+            </div>
+        </div>
+        <div class="wallpaper-toggle">
+            <button class="option selected" data-wallpaper="ios17">iOS 17</button>
+            <button class="option" data-wallpaper="ios16">iOS 16</button>
+        </div>
+    </section>
+
+    <!-- 购买区块：简化 CTA -->
+    <section id="buy" class="section buy">
+        <h2 class="section-title">立即购买</h2>
+        <p class="buy-copy">选择你的配色与容量，享受免费送货。</p>
+
+        <!-- 配色选择（与详情区联动） -->
+        <div class="finish-list" role="group" aria-label="机身配色">
+            <button class="option selected" data-color="#6f6b67" data-filter="none">原色钛金</button>
+            <button class="option" data-color="#0f0f10" data-filter="black">黑色钛金</button>
+            <button class="option" data-color="#e5e5e7" data-filter="none">白色钛金</button>
+            <button class="option" data-color="#c79b6b" data-filter="desert">沙漠钛金</button>
+        </div>
+
+        <!-- 容量选择与价格联动 -->
+        <div class="capacity-list" role="group" aria-label="存储容量">
+            <button class="option selected" data-capacity="128" data-price-delta="0">128GB</button>
+            <button class="option" data-capacity="256" data-price-delta="800">256GB</button>
+            <button class="option" data-capacity="512" data-price-delta="1600">512GB</button>
+        </div>
+
+        <p class="price">¥<span id="price">8999</span></p>
+
+        <div class="buy-actions">
+            <a href="#" class="btn primary">加入购物袋</a>
+            <a href="#" class="btn secondary">查看分期</a>
+        </div>
+    </section>
+
+    <!-- 模态查看大图 -->
+    <div class="modal" aria-hidden="true" role="dialog" aria-label="手机外观大图预览">
+        <div class="modal-backdrop" data-close></div>
+        <div class="modal-content">
+            <button class="modal-close" aria-label="关闭" data-close>×</button>
+            <img class="modal-photo" alt="手机大图预览" />
+        </div>
+    </div>
+
+    <!-- 脚本：交互与动画触发 -->
+    <script src="script.js"></script>
+</body>
+</html>
